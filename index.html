@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday For Isna</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e1b4b,#312e81);
+color:white;
+overflow:hidden;
+height:100vh;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s;
+padding:20px;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+h1{
+font-size:4rem;
+font-weight:700;
+text-align:center;
+}
+
+.subtitle{
+font-size:1.2rem;
+opacity:.8;
+margin-top:10px;
+}
+
+.glow{
+text-shadow:
+0 0 10px #fff,
+0 0 20px #a855f7,
+0 0 40px #a855f7;
+}
+
+.btn{
+margin-top:30px;
+padding:14px 35px;
+border:none;
+border-radius:50px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+color:white;
+cursor:pointer;
+font-size:1rem;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:rgba(255,255,255,.25);
+}
+
+#countdown{
+font-size:8rem;
+font-weight:700;
+}
+
+.small{
+margin-top:15px;
+font-size:1rem;
+opacity:.8;
+text-align:center;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+width:90%;
+max-width:450px;
+box-shadow:0 0 30px rgba(168,85,247,.3);
+}
+
+.slider{
+position:relative;
+width:100%;
+}
+
+.slider img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+font-size:2rem;
+cursor:pointer;
+padding:10px;
+user-select:none;
+}
+
+.left{
+left:-15px;
+}
+
+.right{
+right:-15px;
+}
+
+.message{
+margin-top:15px;
+font-size:.95rem;
+line-height:1.7;
+}
+
+.toptext{
+letter-spacing:3px;
+font-size:.8rem;
+opacity:.7;
+margin-bottom:10px;
+}
+
+.birthday{
+font-size:5rem;
+font-weight:700;
+text-align:center;
+}
+
+.finaltext{
+margin-top:20px;
+max-width:700px;
+text-align:center;
+line-height:1.8;
+opacity:.9;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite;
+}
+
+@keyframes twinkle{
+50%{
+opacity:.2;
+}
+}
+
+.fadeIn{
+animation:fade 1.2s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- OPENING -->
+
+<div class="screen" id="screen1">
+<h1 class="glow">A Little Surprise</h1>
+<p class="subtitle">Made With Love ♡</p>
+
+<button class="btn" onclick="startCountdown()">
+Open
+</button>
+</div>
+
+<!-- COUNTDOWN -->
+
+<div class="screen hidden" id="screen2">
+<div id="countdown">3</div>
+</div>
+
+<!-- ISNA -->
+
+<div class="screen hidden" id="screen3">
+
+<h1 class="glow fadeIn">ISNA</h1>
+
+<p class="small">
+Everything about you matters<br>
+This is for you ♡
+</p>
+
+<div class="card" style="margin-top:25px;">
+
+<div class="slider">
+
+<div class="arrow left" onclick="prevSlide()">❮</div>
+
+<img id="slideImg" src="foto1.jpg">
+
+<div class="arrow right" onclick="nextSlide()">❯</div>
+
+</div>
+
+<div class="message" id="message">
+
+Terima kasih sudah menjadi seseorang yang begitu berarti. Semoga setiap langkahmu selalu dipenuhi kebahagiaan dan keberuntungan.
+
+</div>
+
+</div>
+
+<button class="btn" onclick="showFinal()">
+Continue →
+</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="screen hidden" id="screen4">
+
+<div class="toptext">
+THANK YOU FOR BEING HERE
+</div>
+
+<div class="birthday glow">
+HAPPY<br>BIRTHDAY
+</div>
+
+<div class="finaltext">
+
+May your life be filled with happiness, laughter,
+good health, beautiful moments, and dreams that come true.
+
+Thank you for being such an amazing person.
+Keep shining and never stop being yourself.
+
+✨🎂💜
+
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+star.classList.add("star");
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*4+"s";
+
+document.getElementById("stars").appendChild(star);
+
+}
+
+function startCountdown(){
+
+document.getElementById("screen1").classList.add("hidden");
+document.getElementById("screen2").classList.remove("hidden");
+
+let num=3;
+
+let timer=setInterval(()=>{
+
+num--;
+
+if(num>0){
+
+document.getElementById("countdown").innerText=num;
+
+}else{
+
+clearInterval(timer);
+
+document.getElementById("screen2").classList.add("hidden");
+
+setTimeout(()=>{
+document.getElementById("screen3").classList.remove("hidden");
+},500);
+
+}
+
+},1000);
+
+}
+
+const photos=[
+"foto1.jpg",
+"foto2.jpg",
+"foto3.jpg"
+];
+
+const texts=[
+
+"Terima kasih sudah menjadi seseorang yang begitu berarti. Semoga setiap langkahmu selalu dipenuhi kebahagiaan.",
+
+"Hari ini adalah hari spesial karena seseorang yang luar biasa sedang merayakan pertambahan usianya.",
+
+"Semoga semua impianmu terwujud dan kebahagiaan selalu menemukan jalannya kepadamu."
+
+];
+
+let current=0;
+
+function updateSlide(){
+
+document.getElementById("slideImg").src=photos[current];
+document.getElementById("message").innerText=texts[current];
+
+}
+
+function nextSlide(){
+
+current++;
+
+if(current>=photos.length){
+current=0;
+}
+
+updateSlide();
+
+}
+
+function prevSlide(){
+
+current--;
+
+if(current<0){
+current=photos.length-1;
+}
+
+updateSlide();
+
+}
+
+function showFinal(){
+
+document.getElementById("screen3").classList.add("hidden");
+
+setTimeout(()=>{
+document.getElementById("screen4").classList.remove("hidden");
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
